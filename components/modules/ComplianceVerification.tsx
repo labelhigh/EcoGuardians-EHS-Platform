@@ -1,3 +1,5 @@
+
+
 import React, { useState } from 'react';
 import { Card, CardContent, CardHeader, CardTitle } from '../ui/Card';
 import { Button } from '../ui/Button';
@@ -104,6 +106,10 @@ export const ComplianceVerification: React.FC<ComplianceVerificationProps> = ({ 
     };
 
     const handleApprove = (request: SdsVerificationRequest) => {
+        // FIX: To prevent "read-only" errors, create new, mutable copies of the
+        // ghsPictograms and hazardStatements arrays from the source data.
+        // The spread syntax (...) ensures the new chemical object in the state
+        // is fully independent and avoids mutating the original frozen mock data.
         const newChemical: Chemical = {
             id: `CHEM${Math.floor(Math.random() * 900) + 100}`,
             name: request.chemicalName,
@@ -112,10 +118,9 @@ export const ComplianceVerification: React.FC<ComplianceVerificationProps> = ({ 
             status: 'Approved',
             sdsVersion: '1.0 (Verified)',
             expiryDate: new Date(new Date().setFullYear(new Date().getFullYear() + 3)).toISOString().split('T')[0],
-            // FIX: Explicitly create new arrays to prevent mutation of read-only mock data.
-            ghsPictograms: Array.from(request.databaseData.ghsPictograms),
+            ghsPictograms: [...request.databaseData.ghsPictograms],
             signalWord: request.databaseData.signalWord,
-            hazardStatements: Array.from(request.databaseData.hazardStatements),
+            hazardStatements: [...request.databaseData.hazardStatements],
         };
         setChemicals(prev => [newChemical, ...prev]);
         setRequests(prev => prev.filter(r => r.id !== request.id));

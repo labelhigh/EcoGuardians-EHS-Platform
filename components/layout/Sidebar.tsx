@@ -30,9 +30,9 @@ export const Sidebar: React.FC<SidebarProps> = ({ activeView, setActiveView, isC
         { id: 'sds-database', icon: <DatabaseIcon className="h-6 w-6 flex-shrink-0" />, label: 'SDS 法規資料庫' },
         { id: 'compliance-verification', icon: <ShieldCheckIcon className="h-6 w-6 flex-shrink-0" />, label: '合規性驗證' },
         { id: 'sds-authoring', icon: <DocumentPlusIcon className="h-6 w-6 flex-shrink-0" />, label: 'SDS 編寫' },
-        { id: 'carbon-accounting', icon: <CalculatorIcon className="h-6 w-6 flex-shrink-0" />, label: '碳盤查' },
         { id: 'factory-map', icon: <MapIcon className="h-6 w-6 flex-shrink-0" />, label: '廠區化學品地圖' },
         { id: 'ccb-assessment', icon: <ScaleIcon className="h-6 w-6 flex-shrink-0" />, label: 'CCB 化學品分級' },
+        { id: 'carbon-accounting', icon: <CalculatorIcon className="h-6 w-6 flex-shrink-0" />, label: '碳盤查' },
     ];
 
     return (

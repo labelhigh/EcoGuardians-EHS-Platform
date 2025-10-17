@@ -1,4 +1,5 @@
 
+
 import React, { useState, useMemo } from 'react';
 import { Card, CardContent, CardHeader, CardTitle } from '../ui/Card';
 import { Chemical } from '../../types';
@@ -104,7 +105,8 @@ const InfoCard: React.FC<{ chemical: Chemical | null }> = ({ chemical }) => {
                                 className="w-full bg-slate-200 rounded-full h-2.5"
                                 role="progressbar"
                                 aria-valuenow={chemical.inventory.currentQuantity}
-                                aria-valuemin="0"
+                                // FIX: The `aria-valuemin` attribute expects a number, not a string. Changed "0" to {0}.
+                                aria-valuemin={0}
                                 aria-valuemax={chemical.inventory.maxQuantity}
                                 aria-label={`${chemical.name} 庫存量`}
                             >

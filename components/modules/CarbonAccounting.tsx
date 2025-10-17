@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useMemo } from 'react';
 import { Card, CardContent, CardHeader, CardTitle } from '../ui/Card';
 import { Button } from '../ui/Button';
 import { WorldIcon, BuildingFactoryIcon, FileExportIcon, FlameIcon, BoltIcon } from '../icons/HeroIcons';
@@ -46,6 +46,14 @@ const emissionInventoryData = [
 ];
 
 export const CarbonAccounting: React.FC = () => {
+    // FIX: To prevent mutating a constant array, create a memoized, sorted copy.
+    // The .sort() method modifies the array in-place, which causes an error
+    // when the component re-renders because the module-level constant is "frozen".
+    const sortedSourceBreakdownData = useMemo(() =>
+        [...sourceBreakdownData].sort((a, b) => a.emissions - b.emissions),
+        []
+    );
+
   return (
     <div className="space-y-6">
       <div className="flex justify-between items-center">
@@ -128,13 +136,13 @@ export const CarbonAccounting: React.FC = () => {
         </CardHeader>
         <CardContent>
             <ResponsiveContainer width="100%" height={400}>
-                 <ComposedChart layout="vertical" data={sourceBreakdownData.sort((a,b) => a.emissions - b.emissions)} margin={{ top: 5, right: 20, bottom: 5, left: 20 }}>
+                 <ComposedChart layout="vertical" data={sortedSourceBreakdownData} margin={{ top: 5, right: 20, bottom: 5, left: 20 }}>
                     <CartesianGrid strokeDasharray="3 3" stroke="#e2e8f0" />
                     <XAxis type="number" tick={{ fill: '#64748B', fontSize: 12 }} />
                     <YAxis dataKey="source" type="category" width={150} tick={{ fill: '#64748B', fontSize: 12 }} />
                     <Tooltip formatter={(value) => `${Number(value).toLocaleString()} tCO₂e`} />
                     <Bar dataKey="emissions" fill="#34D399" barSize={20}>
-                         {sourceBreakdownData.map((entry, index) => (
+                         {sortedSourceBreakdownData.map((entry, index) => (
                             <Cell key={`cell-${index}`} fill={entry.source === '外購電力' ? '#EF4444' : '#34D399'}/>
                          ))}
                     </Bar>
