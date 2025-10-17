@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>EcoGuardians EHS Platform</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            colors: {
+              'primary': '#10B981', // Emerald 500
+              'secondary': '#059669', // Emerald 600
+              'accent': '#3B82F6', // Blue 500
+              'background': '#F8FAFC', // Slate 50
+              'surface': '#FFFFFF', // White
+              'text-primary': '#1E293B', // Slate 800
+              'text-secondary': '#64748B', // Slate 500
+              'border': '#E2E8F0', // Slate 200
+            },
+          }
+        }
+      }
+    </script>
+  <script type="importmap">
+{
+  "imports": {
+    "react/": "https://aistudiocdn.com/react@^19.2.0/",
+    "react": "https://aistudiocdn.com/react@^19.2.0",
+    "react-dom/": "https://aistudiocdn.com/react-dom@^19.2.0/",
+    "recharts": "https://aistudiocdn.com/recharts@^3.2.1",
+    "@google/genai": "https://aistudiocdn.com/@google/genai@^1.24.0",
+    "react-dom": "https://aistudiocdn.com/react-dom@^19.2.0",
+    "recharts/": "https://aistudiocdn.com/recharts@^3.3.0/"
+  }
+}
+</script>
+</head>
+  <body class="bg-background">
+    <div id="root"></div>
+    <script type="module" src="/index.tsx"></script>
+  </body>
+</html>
